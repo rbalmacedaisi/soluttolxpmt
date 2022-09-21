@@ -36,10 +36,36 @@ function xmldb_local_soluttolxpmt_upgrade($oldversion) {
 
     $dbman = $DB->get_manager();
 
-    // For further information please read {@link https://docs.moodle.org/dev/Upgrade_API}.
-    //
-    // You will also have to create the db/install.xml file by using the XMLDB Editor.
-    // Documentation for the XMLDB Editor can be found at {@link https://docs.moodle.org/dev/XMLDB_editor}.
+    if ($oldversion < 2022092002) {
+
+        // Define table lxp_instances to be created.
+        $table = new xmldb_table('lxp_instances');
+
+        // Adding fields to table lxp_instances.
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('name', XMLDB_TYPE_CHAR, '255', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('url', XMLDB_TYPE_CHAR, '255', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('usermodified', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('timemodified', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+
+        // Adding keys to table lxp_instances.
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_key('usermodified', XMLDB_KEY_FOREIGN, ['usermodified'], 'user', ['id']);
+
+        // Adding indexes to table lxp_instances.
+        $table->add_index('idk_name', XMLDB_INDEX_NOTUNIQUE, ['name']);
+        $table->add_index('idk_url', XMLDB_INDEX_NOTUNIQUE, ['url']);
+
+        // Conditionally launch create table for lxp_instances.
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+
+        // Soluttolxpmt savepoint reached.
+        upgrade_plugin_savepoint(true, 2022092002, 'local', 'soluttolxpmt');
+    }
+
 
     return true;
 }

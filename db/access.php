@@ -31,9 +31,9 @@ $capabilities = [
         'captype' => 'view',
         'contextlevel' => CONTEXT_MODULE,
         'archetypes' => [
-            'student' => CAP_DENY,
-            'editingteacher' => CAP_DENY,
-            'manager' => CAP_DENY,
+            'student' => 'CAP_DENY',
+            'editingteacher' => 'CAP_DENY',
+            'manager' => 'CAP_DENY',
         ],
         'clonepermissionsfrom' => 'moodle/site:config',
     ],

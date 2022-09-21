@@ -26,10 +26,9 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_soluttolxpmt';
 $plugin->release = '1.0.0';
-$plugin->version = 2022092000;
+$plugin->version = 2022092002;
 $plugin->requires = 2021051700;
 $plugin->maturity = MATURITY_BETA;
 $plugin->dependencies = [
-    'local_soluttolms' => 2022010100,
-    'theme_soluttolmsadmin' => 2022010100,
+    'local_soluttolms_core' => 2022091501,
 ];

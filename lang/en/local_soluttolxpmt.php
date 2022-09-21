@@ -25,5 +25,5 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Gestor de Múltiples Instancias';
-$string['soluttolxpmt:manage'] = 'Manage external instances';
+$string['pluginname'] = 'Multiple Instances Manager';
+$string['soluttolxpmt:manage'] = 'Manage instances';
